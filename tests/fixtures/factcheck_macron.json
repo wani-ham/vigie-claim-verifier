@@ -1,0 +1,20 @@
+{
+  "claims": [
+    {
+      "text": "Emmanuel Macron recommande une plateforme d'investissement qui fait gagner des milliers d'euros",
+      "claimant": "Publicités sur les réseaux sociaux",
+      "claimDate": "2026-09-30T00:00:00Z",
+      "claimReview": [
+        {
+          "publisher": {"name": "AFP Factuel", "site": "factuel.afp.com"},
+          "url": "https://factuel.afp.com/doc.afp.com.TEST123",
+          "title": "Non, Emmanuel Macron ne recommande pas de plateforme d'investissement : ces publicités sont des montages",
+          "reviewDate": "2026-10-02T00:00:00Z",
+          "textualRating": "Faux",
+          "languageCode": "fr"
+        }
+      ]
+    }
+  ],
+  "nextPageToken": "x"
+}

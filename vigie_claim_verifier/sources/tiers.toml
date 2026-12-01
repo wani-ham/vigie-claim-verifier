@@ -1,0 +1,61 @@
+# Source tiers for France, picked by hand (design note, Part 3, level 1).
+# A host matches a domain when it is that domain or one of its subdomains.
+# Anything not listed is tier 3: context only, never enough alone.
+# Review this list before relying on it; override it with VERIFIER_TIERS=/path/to/tiers.toml.
+
+# Tier 1: the institution the claim is about, regulators, official records.
+# Can settle a claim alone.
+tier1 = [
+    "amf-france.org",
+    "acpr.banque-france.fr",
+    "banque-france.fr",
+    "gouv.fr",            # every ministry and agency site, legifrance.gouv.fr and data.gouv.fr included
+    "service-public.fr",
+    "elysee.fr",
+    "assemblee-nationale.fr",
+    "senat.fr",
+    "insee.fr",
+    "europa.eu",          # EU institutions, ESMA and ECB included
+    "iosco.org",
+]
+
+# Tier 2: professional fact-checkers and established news outlets with a corrections policy.
+# Two independent tier 2 sources, or one matched fact-check, can settle a claim.
+tier2 = [
+    "afp.com",
+    "lemonde.fr",
+    "liberation.fr",
+    "francetvinfo.fr",
+    "franceinfo.fr",
+    "radiofrance.fr",
+    "rfi.fr",
+    "france24.com",
+    "20minutes.fr",
+    "lefigaro.fr",
+    "lesechos.fr",
+    "ouest-france.fr",
+    "la-croix.com",
+    "lexpress.fr",
+    "lepoint.fr",
+    "nouvelobs.com",
+    "tf1info.fr",
+    "bfmtv.com",
+    "euronews.com",
+    "lesurligneur.fr",
+    "reuters.com",
+    "apnews.com",
+    "bbc.com",
+    "bbc.co.uk",
+    "dw.com",
+    "fullfact.org",
+    "politifact.com",
+    "factcheck.org",
+    "snopes.com",
+    "leadstories.com",
+    "correctiv.org",
+    "maldita.es",
+]
+
+# Tier 4: never shown to the model. The video's own domains and any domain on a regulator
+# warning list are added at run time.
+excluded = []

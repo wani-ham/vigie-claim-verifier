@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vigie-claim-verifier"
+dynamic = ["version"]
+description = "Suggest fact-check labels, with evidence, for claims extracted by vigie-claims-extract."
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Taewan Ham" }]
+keywords = ["fact-checking", "claim-matching", "verification", "misinformation", "scam-ads"]
+dependencies = [
+    "vigie-claims-extract>=0.2.0",
+    "pydantic>=2.14,<3",
+    "httpx>=0.28,<1",
+    "rapidfuzz>=3.14,<4",
+    "tldextract>=5.3,<6",
+    "numpy>=2.3,<3",
+    "python-dotenv>=1.2,<2",
+]
+
+[project.optional-dependencies]
+# Local multilingual embeddings for claim matching. Large: brings in torch.
+embed = ["sentence-transformers>=5.1,<6"]
+dev = ["pytest>=9,<10"]
+
+[project.scripts]
+vigie-verify = "vigie_claim_verifier.cli:main"
+
+[tool.hatch.version]
+path = "vigie_claim_verifier/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["vigie_claim_verifier"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

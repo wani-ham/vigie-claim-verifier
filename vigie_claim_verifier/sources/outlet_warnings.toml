@@ -1,0 +1,11 @@
+# Warnings in which a media outlet or public figure says, on its own site, that ads using its
+# name or brand are not its content. These are primary sources (tier 1) for impersonation and
+# endorsement claims, so add only a page you have read, and copy the statement word for word.
+# Override with VERIFIER_OUTLET_WARNINGS=/path/to/outlet_warnings.toml.
+#
+# [[warning]]
+# name = "Example Outlet"
+# aliases = ["Example", "Example TV"]
+# url = "https://www.example.fr/page-where-it-says-so"
+# published = "2026-01-15"
+# statement = "The exact sentence from that page."

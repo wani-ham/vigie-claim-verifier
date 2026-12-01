@@ -1,0 +1,19 @@
+# RSS feeds of French fact-checkers, read by `vigie-verify index ingest`.
+# Checked on 2026-12-01. AFP Factuel (factuel.afp.com) refuses automated clients (HTTP 403),
+# so it is not listed; its fact-checks still arrive through the Google Fact Check Tools API.
+# Override with VERIFIER_FEEDS=/path/to/factcheckers.toml.
+
+[[feed]]
+publisher = "Les Décodeurs (Le Monde)"
+url = "https://www.lemonde.fr/les-decodeurs/rss_full.xml"
+language = "fr"
+
+[[feed]]
+publisher = "CheckNews (Libération)"
+url = "https://www.liberation.fr/arc/outboundfeeds/rss/category/checknews/?outputType=xml"
+language = "fr"
+
+[[feed]]
+publisher = "franceinfo Vrai ou faux"
+url = "https://www.francetvinfo.fr/vrai-ou-fake.rss"
+language = "fr"

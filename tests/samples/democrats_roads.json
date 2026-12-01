@@ -1,0 +1,898 @@
+{
+  "schema_version": "claim-set/1",
+  "extractor_version": "0.1.0",
+  "media_id": "sha256:b403f62f5665403f2be5647fc13076b4fe0916ce69f07d01b375a8c9273a30f3",
+  "source_url": "https://www.youtube.com/shorts/erbY3vW7xtI",
+  "input_format": "json",
+  "model": "claude-haiku-5-5",
+  "units": [
+    {
+      "unit_id": "a1",
+      "source": "audio",
+      "start": 0.0,
+      "end": 3.97,
+      "text": "The question ultimately is do you want to drive on good roads or would you rather have a billionaire make a second billion?",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "h1",
+      "source": "on_screen:headline",
+      "start": 0.0,
+      "end": 47.0,
+      "text": "EL-SAYED EMBARRASSES FOX NEWS HOST OVER MIKE ROGERS DEBATE",
+      "approximate_time": false
+    },
+    {
+      "unit_id": "a2",
+      "source": "audio",
+      "start": 4.01,
+      "end": 5.03,
+      "text": "That's what Mike Rogers wants.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a3",
+      "source": "audio",
+      "start": 5.07,
+      "end": 6.12,
+      "text": "That's what Donald Trump wants.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a4",
+      "source": "audio",
+      "start": 6.16,
+      "end": 7.18,
+      "text": "Apparently that's what you want.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a5",
+      "source": "audio",
+      "start": 7.21,
+      "end": 9.04,
+      "text": "I think the people in Michigan want something different.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a6",
+      "source": "audio",
+      "start": 9.07,
+      "end": 11.28,
+      "text": "They want good roads and good schools.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a7",
+      "source": "audio",
+      "start": 11.35,
+      "end": 15.13,
+      "text": "So you're saying Beyonce who just became a billionaire.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a8",
+      "source": "audio",
+      "start": 15.19,
+      "end": 18.16,
+      "text": "She has to break you off something every year.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a9",
+      "source": "audio",
+      "start": 18.23,
+      "end": 20.25,
+      "text": "She has to pay the politicians.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a10",
+      "source": "audio",
+      "start": 20.31,
+      "end": 21.09,
+      "text": "It's not me.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a11",
+      "source": "audio",
+      "start": 21.16,
+      "end": 22.29,
+      "text": "It's the American public.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a12",
+      "source": "audio",
+      "start": 22.33,
+      "end": 23.7,
+      "text": "You're the one that wants the money.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a13",
+      "source": "audio",
+      "start": 23.74,
+      "end": 28.33,
+      "text": "Beyonce I think would be happy to be able to contribute back to the public schools that she went to.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a14",
+      "source": "audio",
+      "start": 28.38,
+      "end": 31.68,
+      "text": "I think she'd be happy to invest in good roads in her community.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a15",
+      "source": "audio",
+      "start": 31.73,
+      "end": 35.8,
+      "text": "I think she'd be happy to pay a little bit more so that everybody had a little bit more.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a16",
+      "source": "audio",
+      "start": 35.83,
+      "end": 37.04,
+      "text": "You're reaching a little deep into the pocket.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a17",
+      "source": "audio",
+      "start": 37.07,
+      "end": 39.79,
+      "text": "It's an insane thing to be defending billionaires from your channel Jesse.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "s1",
+      "source": "on_screen",
+      "start": 38.0,
+      "end": 38.0,
+      "text": "I think billionaires",
+      "approximate_time": false
+    },
+    {
+      "unit_id": "a18",
+      "source": "audio",
+      "start": 39.82,
+      "end": 40.58,
+      "text": "That's a crazy thing.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a19",
+      "source": "audio",
+      "start": 40.61,
+      "end": 41.55,
+      "text": "I thought you were for it.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a20",
+      "source": "audio",
+      "start": 41.58,
+      "end": 44.5,
+      "text": "I'm just saying look at the end of the day I thought you were for the everyday man.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "a21",
+      "source": "audio",
+      "start": 44.54,
+      "end": 47.72,
+      "text": "Like if you're for billionaires more than you're for every other person you and I are just going to disagree.",
+      "approximate_time": true
+    },
+    {
+      "unit_id": "p1",
+      "source": "post_caption",
+      "start": null,
+      "end": null,
+      "text": "We are the Democratic Party, and we’re fighting for a brighter, more equal future.",
+      "approximate_time": false
+    },
+    {
+      "unit_id": "p2",
+      "source": "post_caption",
+      "start": null,
+      "end": null,
+      "text": "-------------------------------------------------------------------------------------------------------------------- Get involved with the Democrats by texting ‘FIGHT’ to 43367 or going to",
+      "approximate_time": false
+    }
+  ],
+  "dropped_text": [
+    {
+      "source": "on_screen",
+      "start": 0.0,
+      "text": "The question ultimately is:",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a1"
+    },
+    {
+      "source": "on_screen",
+      "start": 2.0,
+      "text": "good roads,",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a1"
+    },
+    {
+      "source": "on_screen",
+      "start": 3.0,
+      "text": "a billionaire",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a1"
+    },
+    {
+      "source": "on_screen",
+      "start": 4.0,
+      "text": "make a second billion?",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a1"
+    },
+    {
+      "source": "on_screen",
+      "start": 5.0,
+      "text": "Mike Rogers wants.",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a2"
+    },
+    {
+      "source": "on_screen",
+      "start": 6.0,
+      "text": "Donald Trump wants.",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a3"
+    },
+    {
+      "source": "on_screen",
+      "start": 7.0,
+      "text": "that's what you want.",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a4"
+    },
+    {
+      "source": "on_screen",
+      "start": 8.0,
+      "text": "of Michigan",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a5"
+    },
+    {
+      "source": "on_screen",
+      "start": 9.0,
+      "text": "want something different.",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a5"
+    },
+    {
+      "source": "on_screen",
+      "start": 10.0,
+      "text": "and good schools.",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a6"
+    },
+    {
+      "source": "on_screen",
+      "start": 11.0,
+      "text": "So, you're saying—Beyoncé,",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a7"
+    },
+    {
+      "source": "on_screen",
+      "start": 14.0,
+      "text": "a billionaire,",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a7"
+    },
+    {
+      "source": "on_screen",
+      "start": 16.0,
+      "text": "she has to break you off",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a8"
+    },
+    {
+      "source": "on_screen",
+      "start": 17.0,
+      "text": "something every year?",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a8"
+    },
+    {
+      "source": "on_screen",
+      "start": 19.0,
+      "text": "the politicians?",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a9"
+    },
+    {
+      "source": "on_screen",
+      "start": 21.0,
+      "text": "It's not me.",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a10"
+    },
+    {
+      "source": "on_screen",
+      "start": 22.0,
+      "text": "It's the American public.",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a11"
+    },
+    {
+      "source": "on_screen",
+      "start": 23.0,
+      "text": "You're the one",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a12"
+    },
+    {
+      "source": "on_screen",
+      "start": 24.0,
+      "text": "that wants the money—",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a12"
+    },
+    {
+      "source": "on_screen",
+      "start": 25.0,
+      "text": "To be able to contribute",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a13"
+    },
+    {
+      "source": "on_screen",
+      "start": 26.0,
+      "text": "back to the public schools",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a13"
+    },
+    {
+      "source": "on_screen",
+      "start": 28.0,
+      "text": "that she went to.",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a13"
+    },
+    {
+      "source": "on_screen",
+      "start": 29.0,
+      "text": "I think she'd be happy",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a14"
+    },
+    {
+      "source": "on_screen",
+      "start": 30.0,
+      "text": "to invest in",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a14"
+    },
+    {
+      "source": "on_screen",
+      "start": 31.0,
+      "text": "good roads in her community.",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a14"
+    },
+    {
+      "source": "on_screen",
+      "start": 32.0,
+      "text": "I think she'd be happy to",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a14"
+    },
+    {
+      "source": "on_screen",
+      "start": 34.0,
+      "text": "pay a little bit more",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a15"
+    },
+    {
+      "source": "on_screen",
+      "start": 35.0,
+      "text": "so that everybody",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a15"
+    },
+    {
+      "source": "on_screen",
+      "start": 36.0,
+      "text": "had a little bit more—you're",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a15"
+    },
+    {
+      "source": "on_screen",
+      "start": 37.0,
+      "text": "reaching a little deep",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a16"
+    },
+    {
+      "source": "on_screen",
+      "start": 39.0,
+      "text": "from your channel, Jesse.",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a17"
+    },
+    {
+      "source": "on_screen",
+      "start": 40.0,
+      "text": "That's a crazy thing.",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a18"
+    },
+    {
+      "source": "on_screen",
+      "start": 42.0,
+      "text": "just saying, look,",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a20"
+    },
+    {
+      "source": "on_screen",
+      "start": 43.0,
+      "text": "at the end of the day,",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a20"
+    },
+    {
+      "source": "on_screen",
+      "start": 44.0,
+      "text": "for the everyday man.",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a20"
+    },
+    {
+      "source": "on_screen",
+      "start": 45.0,
+      "text": "Like, if you're for billionaires",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a21"
+    },
+    {
+      "source": "on_screen",
+      "start": 46.0,
+      "text": "more than you're",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a21"
+    },
+    {
+      "source": "on_screen",
+      "start": 47.0,
+      "text": "you and I are just",
+      "reason": "caption repeats the speech",
+      "duplicate_of": "a21"
+    },
+    {
+      "source": "post_caption",
+      "start": null,
+      "text": "https://www.democrats.org!",
+      "reason": "post caption boilerplate after the lead",
+      "duplicate_of": null
+    }
+  ],
+  "unit_labels": [
+    {
+      "unit_id": "a1",
+      "label": "opinion",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "h1",
+      "label": "mixed",
+      "checkable_part": "Dan El-Sayed appeared in a debate on Fox News against Mike Rogers' side"
+    },
+    {
+      "unit_id": "a2",
+      "label": "factual_claim",
+      "checkable_part": "Mike Rogers wants good roads to be paid for by billionaires' money, i.e. wants billionaires to get tax breaks"
+    },
+    {
+      "unit_id": "a3",
+      "label": "factual_claim",
+      "checkable_part": "Donald Trump wants billionaires to get more money"
+    },
+    {
+      "unit_id": "a4",
+      "label": "opinion",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "a5",
+      "label": "opinion",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "a6",
+      "label": "opinion",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "a7",
+      "label": "factual_claim",
+      "checkable_part": "Beyonce became a billionaire"
+    },
+    {
+      "unit_id": "a8",
+      "label": "factual_claim",
+      "checkable_part": "Beyonce has to pay out a sum every year to billionaire-related interests"
+    },
+    {
+      "unit_id": "a9",
+      "label": "factual_claim",
+      "checkable_part": "Beyonce pays politicians"
+    },
+    {
+      "unit_id": "a10",
+      "label": "other",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "a11",
+      "label": "other",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "a12",
+      "label": "other",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "a13",
+      "label": "factual_claim",
+      "checkable_part": "Beyonce attended public schools and would contribute back to them"
+    },
+    {
+      "unit_id": "a14",
+      "label": "opinion",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "a15",
+      "label": "opinion",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "a16",
+      "label": "opinion",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "a17",
+      "label": "factual_claim",
+      "checkable_part": "Jesse defends billionaires on his channel"
+    },
+    {
+      "unit_id": "s1",
+      "label": "other",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "a18",
+      "label": "opinion",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "a19",
+      "label": "opinion",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "a20",
+      "label": "opinion",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "a21",
+      "label": "opinion",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "p1",
+      "label": "opinion",
+      "checkable_part": null
+    },
+    {
+      "unit_id": "p2",
+      "label": "call_to_action",
+      "checkable_part": null
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "text": "El-Sayed appeared in a debate on Fox News against Mike Rogers' side.",
+      "text_en": "El-Sayed appeared in a debate on Fox News against Mike Rogers' side.",
+      "language": "en",
+      "quote": "EL-SAYED EMBARRASSES FOX NEWS HOST OVER MIKE ROGERS DEBATE",
+      "unit_ids": [
+        "h1"
+      ],
+      "source": "on_screen:headline",
+      "start": 0.0,
+      "end": 47.0,
+      "explicit": true,
+      "claim_type": "event",
+      "entities": [
+        {
+          "name": "El-Sayed",
+          "type": "person"
+        },
+        {
+          "name": "Fox News",
+          "type": "organization"
+        },
+        {
+          "name": "Mike Rogers",
+          "type": "person"
+        }
+      ],
+      "claimant": "The Democrats",
+      "checkable": true,
+      "priority": 4,
+      "notes": "Claimant is the uploader, The Democrats, as the headline is on their video. The record names only EL-SAYED, not Dan; 'Dan' and 'against Mike Rogers' side' come from the requested checkable part, not the headline text. Loaded word EMBARRASSES is left out of the claim.",
+      "warnings": []
+    },
+    {
+      "claim_id": "c2",
+      "text": "Mike Rogers wants a billionaire to make a second billion.",
+      "text_en": "Mike Rogers wants a billionaire to make a second billion.",
+      "language": "en",
+      "quote": "That's what Mike Rogers wants",
+      "unit_ids": [
+        "a2"
+      ],
+      "source": "audio",
+      "start": 4.01,
+      "end": 5.03,
+      "explicit": true,
+      "claim_type": "other",
+      "entities": [
+        {
+          "name": "Mike Rogers",
+          "type": "person"
+        }
+      ],
+      "claimant": "unidentified speaker",
+      "checkable": true,
+      "priority": 1,
+      "notes": "'That's' resolved from a1: the billionaire making a second billion.",
+      "warnings": []
+    },
+    {
+      "claim_id": "c3",
+      "text": "Donald Trump wants a billionaire to make a second billion.",
+      "text_en": "Donald Trump wants a billionaire to make a second billion.",
+      "language": "en",
+      "quote": "That's what Donald Trump wants",
+      "unit_ids": [
+        "a3"
+      ],
+      "source": "audio",
+      "start": 5.07,
+      "end": 6.12,
+      "explicit": true,
+      "claim_type": "other",
+      "entities": [
+        {
+          "name": "Donald Trump",
+          "type": "person"
+        }
+      ],
+      "claimant": "unidentified speaker",
+      "checkable": true,
+      "priority": 1,
+      "notes": "'That's' resolved from a1: the billionaire making a second billion.",
+      "warnings": []
+    },
+    {
+      "claim_id": "c4",
+      "text": "Beyonce has just become a billionaire.",
+      "text_en": "Beyonce has just become a billionaire.",
+      "language": "en",
+      "quote": "Beyonce who just became a billionaire",
+      "unit_ids": [
+        "a7"
+      ],
+      "source": "audio",
+      "start": 11.35,
+      "end": 15.13,
+      "explicit": true,
+      "claim_type": "event",
+      "entities": [
+        {
+          "name": "Beyonce",
+          "type": "person"
+        }
+      ],
+      "claimant": "unidentified speaker",
+      "checkable": true,
+      "priority": 4,
+      "notes": "Framed as restating the addressee's view ('So you're saying'); the claim is restated as the speaker's own assertion.",
+      "warnings": []
+    },
+    {
+      "claim_id": "c5",
+      "text": "Beyonce has to give something to the person addressed every year.",
+      "text_en": "Beyonce has to give something to the person addressed every year.",
+      "language": "en",
+      "quote": "break you off something every year",
+      "unit_ids": [
+        "a8"
+      ],
+      "source": "audio",
+      "start": 15.19,
+      "end": 18.16,
+      "explicit": true,
+      "claim_type": "other",
+      "entities": [
+        {
+          "name": "Beyonce",
+          "type": "person"
+        }
+      ],
+      "claimant": "unidentified speaker",
+      "checkable": true,
+      "priority": 1,
+      "notes": "'You' is not named in the record; resolved as the person addressed. 'Break you off' is informal wording for giving something; the loaded 'has to' framing is kept only as stated.",
+      "warnings": []
+    },
+    {
+      "claim_id": "c6",
+      "text": "Beyonce has to pay politicians.",
+      "text_en": "Beyonce has to pay politicians.",
+      "language": "en",
+      "quote": "She has to pay the politicians",
+      "unit_ids": [
+        "a9"
+      ],
+      "source": "audio",
+      "start": 18.23,
+      "end": 20.25,
+      "explicit": true,
+      "claim_type": "other",
+      "entities": [
+        {
+          "name": "Beyonce",
+          "type": "person"
+        }
+      ],
+      "claimant": "unidentified speaker",
+      "checkable": true,
+      "priority": 1,
+      "notes": "'She' resolved to Beyonce from a7 and a8. 'The politicians' is not named further in the record.",
+      "warnings": []
+    },
+    {
+      "claim_id": "c7",
+      "text": "Beyonce attended public schools.",
+      "text_en": "Beyonce attended public schools.",
+      "language": "en",
+      "quote": "the public schools that she went to",
+      "unit_ids": [
+        "a13"
+      ],
+      "source": "audio",
+      "start": 23.74,
+      "end": 28.33,
+      "explicit": true,
+      "claim_type": "event",
+      "entities": [
+        {
+          "name": "Beyonce",
+          "type": "person"
+        }
+      ],
+      "claimant": "unidentified speaker",
+      "checkable": true,
+      "priority": 4,
+      "notes": "Presupposed fact split from the speaker's opinion in the same sentence.",
+      "warnings": []
+    },
+    {
+      "claim_id": "c8",
+      "text": "The speaker thinks Beyonce would be happy to contribute back to the public schools she attended.",
+      "text_en": "The speaker thinks Beyonce would be happy to contribute back to the public schools she attended.",
+      "language": "en",
+      "quote": "Beyonce I think would be happy to be able to contribute back",
+      "unit_ids": [
+        "a13"
+      ],
+      "source": "audio",
+      "start": 23.74,
+      "end": 28.33,
+      "explicit": true,
+      "claim_type": "other",
+      "entities": [
+        {
+          "name": "Beyonce",
+          "type": "person"
+        }
+      ],
+      "claimant": "unidentified speaker",
+      "checkable": false,
+      "priority": -4,
+      "notes": "Expressed as the speaker's opinion ('I think') about another person's feelings; no evidence could settle her private happiness.",
+      "warnings": []
+    },
+    {
+      "claim_id": "c9",
+      "text": "Jesse defended billionaires on his channel.",
+      "text_en": "Jesse defended billionaires on his channel.",
+      "language": "en",
+      "quote": "defending billionaires from your channel Jesse",
+      "unit_ids": [
+        "a17"
+      ],
+      "source": "audio",
+      "start": 37.07,
+      "end": 39.79,
+      "explicit": true,
+      "claim_type": "other",
+      "entities": [
+        {
+          "name": "Jesse",
+          "type": "person"
+        }
+      ],
+      "claimant": "unidentified speaker",
+      "checkable": true,
+      "priority": 1,
+      "notes": "Addressee is named only as Jesse in the speech; the channel is addressed as 'your channel'. The opinion 'It's an insane thing' is left out of the claim.",
+      "warnings": []
+    },
+    {
+      "claim_id": "c10",
+      "text": "EL-SAYED EMBARRASSES FOX NEWS HOST OVER MIKE ROGERS DEBATE",
+      "text_en": "An exchange took place in which El-Sayed confronted a Fox News host about the Mike Rogers debate.",
+      "language": "en",
+      "quote": null,
+      "unit_ids": [],
+      "source": "framing",
+      "start": null,
+      "end": null,
+      "explicit": false,
+      "claim_type": "event",
+      "entities": [
+        {
+          "name": "El-Sayed",
+          "type": "person"
+        },
+        {
+          "name": "Fox News",
+          "type": "organization"
+        },
+        {
+          "name": "Mike Rogers",
+          "type": "person"
+        }
+      ],
+      "claimant": "The Democrats",
+      "checkable": true,
+      "priority": 3,
+      "notes": "Source footage is judged to come from multiple sources. The speech units are not shown with an on-screen speaker name, so attribution rests on the headline.; basis: Headline: EL-SAYED EMBARRASSES FOX NEWS HOST OVER MIKE ROGERS DEBATE, Uploader: The Democrats, Editing (model judgement): split_screen, burned_in_captions",
+      "warnings": [
+        "some basis items were not recognised"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "text": "Abdul El-Sayed made the remarks in the segment, including 'Beyonce who just became a billionaire' and 'You're reaching a little deep into the pocket.'",
+      "unit_ids": [],
+      "reason": "implicit claim rests only on model interpretation or unknown basis"
+    }
+  ],
+  "errors": []
+}

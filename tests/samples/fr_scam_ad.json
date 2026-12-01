@@ -1,0 +1,175 @@
+{
+  "schema_version": "claim-set/1",
+  "extractor_version": "0.2.0",
+  "media_id": "sha256:abababababababababababababababababababababababababababababababab",
+  "source_url": "https://www.youtube.com/watch?v=TESTAD00001",
+  "source": {
+    "platform": "youtube",
+    "url": "https://www.youtube.com/watch?v=TESTAD00001",
+    "video_id": "TESTAD00001",
+    "channel_id": "UC_TEST_ADVERTISER",
+    "channel_url": null,
+    "uploader": null,
+    "advertiser_id": "AR_TEST_0001",
+    "ad_id": null,
+    "sponsor": "InvestPro Media",
+    "published": "2026-11-20"
+  },
+  "input_format": "json",
+  "model": "fake",
+  "units": [
+    {
+      "unit_id": "a1",
+      "source": "audio",
+      "start": 0.0,
+      "end": 4.2,
+      "text": "Le président lui-même utilise InvestPro pour faire fructifier son épargne.",
+      "approximate_time": false
+    },
+    {
+      "unit_id": "a2",
+      "source": "audio",
+      "start": 4.2,
+      "end": 8.0,
+      "text": "Avec InvestPro, nos utilisateurs gagnent 2 400 euros par semaine.",
+      "approximate_time": false
+    },
+    {
+      "unit_id": "h1",
+      "source": "on_screen:headline",
+      "start": 0.0,
+      "end": 15.0,
+      "text": "FRANCE 2 - ÉDITION SPÉCIALE",
+      "approximate_time": false
+    },
+    {
+      "unit_id": "o1",
+      "source": "on_screen:other",
+      "start": 9.0,
+      "end": 15.0,
+      "text": "Inscrivez-vous sur investpro-gains.com/fr/inscription",
+      "approximate_time": false
+    },
+    {
+      "unit_id": "p1",
+      "source": "post_caption",
+      "start": null,
+      "end": null,
+      "text": "Le secret que les banques vous cachent.",
+      "approximate_time": false
+    }
+  ],
+  "dropped_text": [],
+  "unit_labels": [],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "claim_uid": "sha256:abababababababababababababababababababababababababababababababab#c1",
+      "text": "InvestPro permet de gagner 2 400 euros par semaine.",
+      "text_en": "InvestPro lets users earn 2,400 euros a week.",
+      "language": "fr",
+      "quote": "nos utilisateurs gagnent 2 400 euros par semaine",
+      "unit_ids": [
+        "a2"
+      ],
+      "source": "audio",
+      "start": 4.2,
+      "end": 8.0,
+      "explicit": true,
+      "claim_type": "financial_promise",
+      "entities": [
+        {
+          "name": "InvestPro",
+          "type": "product"
+        }
+      ],
+      "claimant": "the ad sponsor",
+      "checkable": true,
+      "priority": 6,
+      "notes": null,
+      "warnings": []
+    },
+    {
+      "claim_id": "c2",
+      "claim_uid": "sha256:abababababababababababababababababababababababababababababababab#c2",
+      "text": "Emmanuel Macron recommande la plateforme d'investissement InvestPro.",
+      "text_en": "Emmanuel Macron recommends the investment platform InvestPro.",
+      "language": "fr",
+      "quote": "Le président lui-même utilise InvestPro",
+      "unit_ids": [
+        "a1"
+      ],
+      "source": "audio",
+      "start": 0.0,
+      "end": 4.2,
+      "explicit": true,
+      "claim_type": "endorsement",
+      "entities": [
+        {
+          "name": "Emmanuel Macron",
+          "type": "person"
+        },
+        {
+          "name": "InvestPro",
+          "type": "product"
+        }
+      ],
+      "claimant": "the ad sponsor",
+      "checkable": true,
+      "priority": 6,
+      "notes": null,
+      "warnings": []
+    },
+    {
+      "claim_id": "c3",
+      "claim_uid": "sha256:abababababababababababababababababababababababababababababababab#c3",
+      "text": "Cette vidéo est présentée comme une édition spéciale de France 2.",
+      "text_en": "The video presents itself as a France 2 special news edition.",
+      "language": "fr",
+      "quote": "FRANCE 2 - ÉDITION SPÉCIALE",
+      "unit_ids": [
+        "h1"
+      ],
+      "source": "on_screen:headline",
+      "start": 0.0,
+      "end": 15.0,
+      "explicit": false,
+      "claim_type": "impersonation",
+      "entities": [
+        {
+          "name": "France 2",
+          "type": "organization"
+        }
+      ],
+      "claimant": "the ad sponsor",
+      "checkable": true,
+      "priority": 6,
+      "notes": null,
+      "warnings": []
+    },
+    {
+      "claim_id": "c4",
+      "claim_uid": "sha256:abababababababababababababababababababababababababababababababab#c4",
+      "text": "Les banques cachent un secret aux épargnants.",
+      "text_en": "Banks are hiding a secret from savers.",
+      "language": "fr",
+      "quote": "Le secret que les banques vous cachent",
+      "unit_ids": [
+        "p1"
+      ],
+      "source": "post_caption",
+      "start": null,
+      "end": null,
+      "explicit": true,
+      "claim_type": "other",
+      "entities": [],
+      "claimant": "the ad sponsor",
+      "checkable": false,
+      "priority": 1,
+      "notes": null,
+      "warnings": []
+    }
+  ],
+  "rejected": [],
+  "errors": []
+}

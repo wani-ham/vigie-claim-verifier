@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+dist/
+data/
+store/
+claims.json
+verdicts.json
+verdict_list.md
