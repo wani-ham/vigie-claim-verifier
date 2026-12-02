@@ -54,3 +54,27 @@ def test_rss_feed_is_cleaned():
     assert len(items) == 1  # the item without a link is skipped
     assert items[0].summary == "Des publicités utilisent le logo de France 2 pour vendre des placements."
     assert items[0].published == "2026-11-30"
+
+
+def test_iscan_export(tmp_path):
+    import shutil
+    from vigie_claim_verifier.lookups.lists import RegulatorLists
+    shutil.copy(FIXTURES / "iscan.csv", tmp_path / "iscan.csv")
+    lists = RegulatorLists.load(tmp_path)
+    blacklisted = lists.blacklisted_domains()
+
+    # the entity's site is listed, with the regulator's own page as the source
+    [match] = [m for m in lists.match_url("investpro-global.net") if m.strength == "exact"][:1]
+    assert match.entry.regulator == "Financial Conduct Authority (United Kingdom)"
+    assert match.entry.list_url == "https://www.fca.org.uk/news/warnings/investpro"
+    assert lists.match_email("support@investpro-global.net")
+    assert {m.strength for m in lists.match_name("InvestPro Global")} == {"name"}
+
+    # regulators' own sites never become blacklisted: not the FCA named in an impersonation
+    # warning, not the Danish FSA whose rows put its own page in the url column
+    assert "fca.org.uk" not in blacklisted and "dfsa.dk" not in blacklisted
+    assert "fma.govt.nz" not in blacklisted
+    # nor shared platforms the rows link to
+    assert "apple.com" not in blacklisted and "line.me" not in blacklisted
+    # the regulator's name is not an entity name
+    assert lists.match_name("Financial Markets Authority") == []

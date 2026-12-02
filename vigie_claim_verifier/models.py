@@ -51,6 +51,20 @@ class Verdict(BaseModel):
     notes: list[str] = Field(default_factory=list)
 
 
+class AccountCheck(BaseModel):
+    """The video's sponsor, channel and post links, against regulator warning lists.
+
+    Not a label on any claim: who posted or paid for a video is checked once per video,
+    whatever its claims say. Exact domain and email matches also count as evidence for the
+    video's financial_promise claims.
+    """
+
+    checked: list[str] = Field(default_factory=list, description="What was looked at")
+    listed: bool = Field(False, description="True when a domain or email matched a list exactly")
+    evidence: list[Evidence] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list)
+
+
 class SkippedClaim(BaseModel):
     claim_id: str
     reason: str
@@ -64,6 +78,7 @@ class VerdictSet(BaseModel):
     claims_file: str | None = None
     media_id: str | None = None
     source: SourceRef = Field(default_factory=SourceRef)
+    account: AccountCheck | None = None
     verdicts: list[Verdict] = Field(default_factory=list)
     skipped: list[SkippedClaim] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)

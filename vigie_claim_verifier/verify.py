@@ -11,9 +11,9 @@ from . import __version__
 from .errors import VerifierError
 from .lookups.denials import OutletWarning, denial_queries, matching_warnings
 from .lookups.domain import age_sentence, registration_date
-from .lookups.lists import EMAIL_RE, RegulatorLists, find_domains, registrable
+from .lookups.lists import EMAIL_RE, ListMatch, RegulatorLists, find_domains, registrable
 from .match import PROMPT_VERSION, Matcher
-from .models import Evidence, SkippedClaim, Verdict, VerdictSet
+from .models import AccountCheck, Evidence, SkippedClaim, Verdict, VerdictSet
 from .route import STEP_ROUTE, skip_reason, steps_for
 from .rules import assign_clusters, decide
 from .tiers import TierList
@@ -35,7 +35,8 @@ class RunContext:
 
     claim_set: ClaimSet
     tiers: TierList
-    record_text: str
+    record_text: str      # what can be quoted, plus the account text below
+    account_text: str     # the whole post caption and the channel URL
     reference_date: date
     reference_label: str
 
@@ -82,17 +83,31 @@ class Verifier:
             out.append("Network lookups are off: domain registration dates were not checked.")
         return out
 
-    def _context(self, claim_set: ClaimSet) -> RunContext:
-        record_text = "\n".join(u.text for u in claim_set.units)
+    @staticmethod
+    def _account_text(claim_set: ClaimSet, full_caption: str | None) -> str:
+        """The post caption in full when the record gives it, else its lead and the
+        boilerplate vigie-claims set aside (cut at 500 characters), and the channel URL."""
+        parts = [full_caption] if full_caption else (
+            [u.text for u in claim_set.units if u.source == "post_caption"]
+            + [d.text for d in claim_set.dropped_text if d.source == "post_caption"])
+        parts.append(claim_set.source.channel_url or "")
+        return "\n".join(p for p in parts if p)
+
+    def _context(self, claim_set: ClaimSet, full_caption: str | None = None) -> RunContext:
+        account_text = self._account_text(claim_set, full_caption)
+        record_text = "\n".join([u.text for u in claim_set.units] + [account_text])
         own = {registrable(host) for host, _ in find_domains(record_text)}
         blacklisted = self.lists.blacklisted_domains() if self.lists else set()
+        # A tier 1 or 2 domain on a list is a list error (an impersonation warning naming
+        # the real site): keep it usable as evidence.
+        blacklisted = {d for d in blacklisted if self.tiers.tier_of(d) not in (1, 2)}
         published = (claim_set.source.published or "")[:10]
         try:
             reference, label = date.fromisoformat(published), "the video was published"
         except ValueError:
             reference, label = self.today, "this check"
         return RunContext(claim_set, self.tiers.with_excluded(own | blacklisted),
-                          record_text, reference, label)
+                          record_text, account_text, reference, label)
 
     # --- steps ------------------------------------------------------------------------
 
@@ -109,15 +124,25 @@ class Verifier:
             result.notes.append("Regulator lists not loaded.")
             return result
         text = self._claim_text(claim, ctx, with_record=True)
+        matches = self._text_matches(text)
+        for entity in claim.entities:
+            if entity.type in ("organization", "product", "other"):
+                matches += self.lists.match_name(entity.name)
+        result.evidence = self._list_evidence(matches)
+        return result
+
+    def _text_matches(self, text: str) -> list[ListMatch]:
         matches = []
         for host, path in find_domains(text):
             matches += self.lists.match_url(host, path)
         for address in EMAIL_RE.findall(text):
             matches += self.lists.match_email(address)
-        for entity in claim.entities:
-            if entity.type in ("organization", "product", "other"):
-                matches += self.lists.match_name(entity.name)
-        seen = set()
+        return matches
+
+    @staticmethod
+    def _list_evidence(matches: list[ListMatch], where: str = "") -> list[Evidence]:
+        """One evidence item per distinct match. Only exact matches can count toward a label."""
+        evidence, seen = [], set()
         for m in matches:
             key = (m.entry.raw, m.found, m.strength)
             if key in seen:
@@ -133,14 +158,38 @@ class Verifier:
             if m.strength != "exact":
                 basis = "the same host but not the listed page" if m.strength == "host_only" else "name only"
                 what = f"Possible match on {basis}, to check by hand: {what}"
-            result.evidence.append(Evidence(
+            evidence.append(Evidence(
                 kind="regulator_warning",
-                question=f"Is “{m.found}” on a regulator's warning list?",
+                question=f"Is “{m.found}”{where} on a regulator's warning list?",
                 answer=what, quote=e.raw, url=e.list_url, publisher=e.regulator,
                 published=e.listed, tier=1,
                 stance="refutes" if m.strength == "exact" else "signal",
             ))
-        return result
+        return evidence
+
+    def check_account(self, ctx: RunContext) -> AccountCheck:
+        """Sponsor, uploader, channel and post links of the video, against the lists."""
+        source = ctx.claim_set.source
+        check = AccountCheck()
+        if not self.lists or len(self.lists) == 0:
+            check.notes.append("Regulator lists not loaded.")
+            return check
+        if ctx.account_text.strip() != (source.channel_url or "").strip():
+            check.checked.append("links and emails in the post caption")
+        if source.channel_url:
+            check.checked.append("channel URL")
+        evidence = self._list_evidence(self._text_matches(ctx.account_text), " (in the post)")
+        for role, name in (("sponsor", source.sponsor), ("channel", source.uploader)):
+            if name:
+                check.checked.append(f"{role} name “{name}”")
+                evidence += self._list_evidence(self.lists.match_name(name), f" (the {role})")
+        if not source.sponsor and not source.advertiser_id:
+            check.notes.append("No sponsor or advertiser ID in the record (normal for a video "
+                               "that is not an ad; for an ad, pass --sponsor and --advertiser-id "
+                               "to video-to-context).")
+        check.evidence = evidence
+        check.listed = any(e.stance == "refutes" for e in evidence)
+        return check
 
     def step_domain_age(self, claim: Claim, ctx: RunContext) -> StepResult:
         result = StepResult()
@@ -234,7 +283,10 @@ class Verifier:
             notes=list(dict.fromkeys(notes)),
         )
 
-    def verify(self, claim_set: ClaimSet, claims_file: str | None = None) -> VerdictSet:
+    def verify(self, claim_set: ClaimSet, claims_file: str | None = None,
+               full_caption: str | None = None) -> VerdictSet:
+        """Verify every claim. full_caption is the post caption from record.json, which
+        claims.json keeps only in part."""
         out = VerdictSet(
             verifier_version=__version__, claims_file=claims_file, media_id=claim_set.media_id,
             source=claim_set.source, warnings=self.setup_warnings(),
@@ -242,7 +294,8 @@ class Verifier:
         if claim_set.errors:
             out.warnings.append(f"Claim extraction reported {len(claim_set.errors)} error(s); "
                                 "some claims may be missing.")
-        ctx = self._context(claim_set)
+        ctx = self._context(claim_set, full_caption)
+        out.account = self.check_account(ctx)
         for claim in claim_set.claims:
             reason = skip_reason(claim)
             if reason:

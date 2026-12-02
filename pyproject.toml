@@ -25,6 +25,8 @@ dependencies = [
 [project.optional-dependencies]
 # Local multilingual embeddings for claim matching. Large: brings in torch.
 embed = ["sentence-transformers>=5.1,<6"]
+# Lets vigie-verify take a YouTube link. Large: Whisper and the video tools (needs ffmpeg).
+video = ["vigie-claims-extract[video]>=0.2.1"]
 dev = ["pytest>=9,<10"]
 
 [project.scripts]

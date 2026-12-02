@@ -71,6 +71,17 @@ def mock_handler(request: httpx.Request) -> httpx.Response:
     return httpx.Response(404)
 
 
+@pytest.fixture(autouse=True)
+def no_real_settings(monkeypatch):
+    """Never read the developer's .env files or keys: no test may call a real model or API."""
+    monkeypatch.setattr("vigie_claim_verifier.cli.load_settings", lambda: None)
+    for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAIMS_BASE_URL", "CLAIMS_MODEL",
+                 "CLAIMS_API_KEY", "CLAIMS_TIMEOUT_S", "CLAIMS_REASONING_EFFORT",
+                 "VERIFY_BASE_URL", "VERIFY_MODEL", "VERIFY_API_KEY", "VERIFY_TIMEOUT_S",
+                 "VERIFY_REASONING_EFFORT", "GOOGLE_FACTCHECK_API_KEY", "VERIFIER_DATA_DIR"):
+        monkeypatch.delenv(name, raising=False)
+
+
 @pytest.fixture
 def client():
     with make_client(transport=httpx.MockTransport(mock_handler)) as c:

@@ -28,6 +28,20 @@ def verdict_list(vs: VerdictSet) -> str:
     if vs.warnings:
         lines += ["## Run warnings", ""] + [f"- {w}" for w in vs.warnings] + [""]
 
+    if vs.account:
+        a = vs.account
+        lines += ["## Account check", ""]
+        lines.append("- **Result:** " + (
+            "a link or address in the post is on a regulator warning list" if a.listed else
+            "possible matches, to check by hand" if a.evidence else "nothing found on the lists"))
+        if a.checked:
+            lines.append(f"- **Checked:** {', '.join(a.checked)}")
+        for i, e in enumerate(a.evidence, 1):
+            lines.append(f"{i}. *{e.stance}*: {e.answer}")
+            if e.url:
+                lines.append(f"   - Source: {e.url}")
+        lines += [f"- {n}" for n in a.notes] + [""]
+
     for v in vs.verdicts:
         lines += [
             f"## {v.claim_id}. {v.claim_text_en}",

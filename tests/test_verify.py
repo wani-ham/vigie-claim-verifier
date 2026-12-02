@@ -133,8 +133,29 @@ def test_cli_offline(tmp_path, monkeypatch):
     assert "Suggested label:** refuted" in (tmp_path / "verdict_list.md").read_text()
 
 
-def test_cli_bad_input(tmp_path):
+def test_cli_bad_input(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
     bad = tmp_path / "bad.json"
     bad.write_text("{}")
     assert main([str(bad), "--offline", "--no-model"]) == 2
     assert main([str(tmp_path / "missing.json"), "--offline", "--no-model"]) == 2
+
+
+def test_rejected_api_key_is_called_once_and_reported_once(fr_claims, tiers):
+    import httpx
+    from vigie_claim_verifier.factcheck_api import FactCheckAPI
+    from vigie_claim_verifier.net import make_client
+
+    calls = []
+
+    def denied(request):
+        calls.append(request)
+        return httpx.Response(403, json={"error": {
+            "status": "PERMISSION_DENIED", "message": "Permission denied on the service.",
+            "details": [{"reason": "ACCESS_DENIED"}]}})
+
+    with make_client(transport=httpx.MockTransport(denied)) as client:
+        result = Verifier(tiers, Matcher(llm=FakeLLM(judge), api=FactCheckAPI("secret-key", client))).verify(fr_claims)
+    assert len(calls) == 1
+    [error] = result.errors
+    assert "PERMISSION_DENIED" in error and "ACCESS_DENIED" in error and "secret-key" not in error

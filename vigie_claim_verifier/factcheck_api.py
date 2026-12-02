@@ -5,7 +5,7 @@ import os
 import httpx
 
 from .index import FactCheckItem
-from .net import get
+from .errors import VerifierError
 
 SEARCH_URL = "https://factchecktools.googleapis.com/v1alpha1/claims:search"
 MAX_QUERY_CHARS = 250
@@ -31,20 +31,51 @@ def items_from_response(data: dict) -> list[FactCheckItem]:
     return items
 
 
+KEY_HINT = ("Check that the Fact Check Tools API is enabled in the key's Google Cloud project, "
+            "and that the key's API restrictions include it.")
+
+
+def _google_reason(response: httpx.Response, key: str) -> str:
+    """Google's own error text, with the key removed in case it is echoed back."""
+    try:
+        error = response.json().get("error", {})
+    except ValueError:
+        return f"HTTP {response.status_code}"
+    reasons = [d.get("reason") for d in error.get("details", []) if d.get("reason")]
+    text = f"HTTP {response.status_code} {error.get('status', '')}: {error.get('message', '')}"
+    if reasons:
+        text += f" ({', '.join(reasons)})"
+    return text.replace(key, "<key>") if key else text
+
+
 class FactCheckAPI:
     def __init__(self, key: str, client: httpx.Client, max_age_days: int | None = None):
         self._key = key
         self._client = client
         self.max_age_days = max_age_days
+        # Set when Google rejects the key: no more calls this run, and the reason, once.
+        self.disabled: str | None = None
 
     def search(self, query: str, language: str | None = None, page_size: int = 10) -> list[FactCheckItem]:
+        if self.disabled:
+            return []
         params = {"query": query[:MAX_QUERY_CHARS], "pageSize": page_size, "key": self._key}
         if language:
             params["languageCode"] = language
         if self.max_age_days:
             params["maxAgeDays"] = self.max_age_days
-        # The key is a query parameter, so errors name the service, never the URL.
-        response = get(self._client, SEARCH_URL, "Google Fact Check Tools API", **params)
+        try:
+            response = self._client.get(SEARCH_URL, params=params)
+        except httpx.HTTPError as exc:
+            # The key is a query parameter, so errors name the service, never the URL.
+            raise VerifierError("http_failed", f"Google Fact Check Tools API: {type(exc).__name__}") from exc
+        if response.status_code in (400, 401, 403):
+            self.disabled = _google_reason(response, self._key)
+            raise VerifierError("factcheck_api_rejected",
+                                f"Google Fact Check Tools API: {self.disabled}. {KEY_HINT} "
+                                "No further calls to it in this run.")
+        if response.status_code >= 400:
+            raise VerifierError("http_status", f"Google Fact Check Tools API: HTTP {response.status_code}")
         return items_from_response(response.json())
 
 
