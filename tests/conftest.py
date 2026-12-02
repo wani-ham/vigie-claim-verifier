@@ -73,12 +73,15 @@ def mock_handler(request: httpx.Request) -> httpx.Response:
 
 @pytest.fixture(autouse=True)
 def no_real_settings(monkeypatch):
-    """Never read the developer's .env files or keys: no test may call a real model or API."""
+    """Never read the developer's .env files or keys, and never load a real embedding model:
+    no test may call a real model or API."""
     monkeypatch.setattr("vigie_claim_verifier.cli.load_settings", lambda: None)
+    monkeypatch.setattr("vigie_claim_verifier.cli.embedder_from_env", lambda: None)
     for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAIMS_BASE_URL", "CLAIMS_MODEL",
                  "CLAIMS_API_KEY", "CLAIMS_TIMEOUT_S", "CLAIMS_REASONING_EFFORT",
                  "VERIFY_BASE_URL", "VERIFY_MODEL", "VERIFY_API_KEY", "VERIFY_TIMEOUT_S",
-                 "VERIFY_REASONING_EFFORT", "GOOGLE_FACTCHECK_API_KEY", "VERIFIER_DATA_DIR"):
+                 "VERIFY_REASONING_EFFORT", "GOOGLE_FACTCHECK_API_KEY", "VERIFIER_DATA_DIR",
+                 "WEB_SEARCH_PROVIDER", "WEB_SEARCH_API_KEY"):
         monkeypatch.delenv(name, raising=False)
 
 

@@ -12,9 +12,9 @@ STEP_ROUTE = {
 }
 
 STEPS_BY_TYPE: dict[str, list[str]] = {
-    "financial_promise": ["regulator_lists", "domain_age", "matching"],
-    "endorsement": ["matching", "denials"],
-    "impersonation": ["matching", "denials"],
+    "financial_promise": ["regulator_lists", "domain_age", "matching", "web"],
+    "endorsement": ["matching", "denials", "web"],
+    "impersonation": ["matching", "denials", "web"],
     "event": ["matching", "web"],
     "statistic": ["matching", "web"],
     "statement_attribution": ["matching", "web"],

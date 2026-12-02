@@ -50,8 +50,8 @@ def test_french_scam_ad(fr_claims, tiers, lists, api):
     assert (v["c2"].model, v["c2"].prompt_version) == ("fake-model", "same-claim/1")
 
     assert v["c3"].suggested_label == "not_enough_evidence"
-    assert v["c3"].steps_run == ["matching", "denials"]
-    assert any("web retrieval is not enabled" in n for n in v["c3"].notes)
+    assert v["c3"].steps_run == ["matching", "denials", "web"]
+    assert any("no search provider configured" in n for n in v["c3"].notes)
 
     assert [(s.claim_id, s.reason) for s in result.skipped] == [("c4", "marked not checkable at extraction")]
     assert result.source.advertiser_id == "AR_TEST_0001"

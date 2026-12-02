@@ -1,5 +1,6 @@
 """Text embeddings for claim matching. Local and multilingual by default."""
 
+import importlib.util
 import os
 from typing import Protocol
 
@@ -33,6 +34,11 @@ class SentenceTransformerEmbedder:
         if not texts:
             return np.zeros((0, 0), dtype=np.float32)
         if self._model is None:
+            # Quiet the model download and loading: progress bars and Hub notices are noise here.
+            os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
+            os.environ.setdefault("HF_HUB_VERBOSITY", "error")
+            os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
+            os.environ.setdefault("TQDM_DISABLE", "1")
             try:
                 from sentence_transformers import SentenceTransformer
             except ImportError as exc:
@@ -55,9 +61,9 @@ class SentenceTransformerEmbedder:
 
 def embedder_from_env() -> Embedder | None:
     """The configured embedder, or None when sentence-transformers is not installed."""
-    try:
-        import sentence_transformers  # noqa: F401
-    except ImportError:
+    # Checked without importing it: importing loads torch and the Hub client, which must
+    # wait until _encode has quieted them.
+    if importlib.util.find_spec("sentence_transformers") is None:
         return None
     return SentenceTransformerEmbedder(os.environ.get("VERIFIER_EMBED_MODEL", "").strip()
                                        or DEFAULT_EMBED_MODEL)

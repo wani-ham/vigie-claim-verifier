@@ -12,7 +12,10 @@ from .errors import VerifierError
 from .lookups.denials import OutletWarning, denial_queries, matching_warnings
 from .lookups.domain import age_sentence, registration_date
 from .lookups.lists import EMAIL_RE, ListMatch, RegulatorLists, find_domains, registrable
-from .match import PROMPT_VERSION, Matcher
+from .match import PROMPT_VERSION as MATCH_PROMPT
+from .match import Matcher
+from .web.retrieve import PROMPT_VERSION as WEB_PROMPT
+from .web.retrieve import WebRetriever
 from .models import AccountCheck, Evidence, SkippedClaim, Verdict, VerdictSet
 from .route import STEP_ROUTE, skip_reason, steps_for
 from .rules import assign_clusters, decide
@@ -27,6 +30,8 @@ class StepResult:
     notes: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
     used_model: bool = False
+    prompt: str | None = None  # which prompt the model was called with, when it was
+    model: str | None = None
 
 
 @dataclass
@@ -50,6 +55,7 @@ class Verifier:
         warnings: list[OutletWarning] | None = None,
         client: httpx.Client | None = None,
         today: date | None = None,
+        web: WebRetriever | None = None,
     ):
         self.tiers = tiers
         self.matcher = matcher or Matcher()
@@ -57,6 +63,7 @@ class Verifier:
         self.outlet_warnings = warnings or []
         self.client = client
         self.today = today or date.today()
+        self.web = web
 
     @property
     def llm(self) -> StructuredLLM | None:
@@ -80,7 +87,10 @@ class Verifier:
         if self.lists is None or len(self.lists) == 0:
             out.append("No regulator lists are loaded: run `vigie-verify lists update`.")
         if self.client is None:
-            out.append("Network lookups are off: domain registration dates were not checked.")
+            out.append("Network lookups are off: domain registration dates and the web were not checked.")
+        elif self.web is None:
+            out.append("No web search provider is configured (WEB_SEARCH_PROVIDER): claims that "
+                       "matching and lookups left unsettled were not searched on the web.")
         return out
 
     @staticmethod
@@ -202,7 +212,11 @@ class Verifier:
             try:
                 registered = registration_date(self.client, domain)
             except VerifierError as exc:
-                result.errors.append(str(exc))
+                if exc.code == "http_status" and "HTTP 404" in exc.message:
+                    result.notes.append(f"No RDAP record for {domain}: not registered, or its "
+                                        "registry does not publish RDAP.")
+                else:
+                    result.errors.append(str(exc))
                 continue
             if registered is None:
                 result.notes.append(f"RDAP gives no registration date for {domain}.")
@@ -217,7 +231,9 @@ class Verifier:
 
     def _run_matcher(self, claim, ctx, queries, question, accept_pattern=False) -> StepResult:
         found = self.matcher.match(claim, queries, ctx.tiers, question, accept_pattern)
-        return StepResult(found.evidence, found.notes, found.errors, found.used_model)
+        used = found.used_model and self.matcher.llm is not None
+        return StepResult(found.evidence, found.notes, found.errors, found.used_model,
+                          MATCH_PROMPT if used else None, self.matcher.llm.model if used else None)
 
     def step_matching(self, claim: Claim, ctx: RunContext) -> StepResult:
         queries = [(claim.text, claim.language)]
@@ -245,11 +261,17 @@ class Verifier:
             result.notes += found.notes
             result.errors += found.errors
             result.used_model = found.used_model
-        result.notes.append("The person's own accounts were not searched: web retrieval is not enabled.")
+            result.prompt = found.prompt
+            result.model = found.model
         return result
 
     def step_web(self, claim: Claim, ctx: RunContext) -> StepResult:
-        return StepResult(notes=["Web retrieval is not enabled yet."])
+        if self.web is None:
+            return StepResult(notes=["Web retrieval was skipped: no search provider configured."])
+        found = self.web.run(claim, ctx.tiers)
+        used = found.used_model and self.web.llm is not None
+        return StepResult(found.evidence, found.notes, found.errors, found.used_model,
+                          WEB_PROMPT if used else None, self.web.llm.model if used else None)
 
     # --- run --------------------------------------------------------------------------
 
@@ -257,7 +279,7 @@ class Verifier:
         evidence: list[Evidence] = []
         notes: list[str] = []
         steps_run: list[str] = []
-        route, used_model = "none", False
+        route, prompts, models = "none", [], []
         for step in steps_for(claim):
             steps_run.append(step)
             try:
@@ -268,7 +290,10 @@ class Verifier:
             evidence += result.evidence
             notes += result.notes
             errors += [f"{claim.claim_id} {step}: {e}" for e in result.errors]
-            used_model = used_model or result.used_model
+            if result.prompt:
+                prompts.append(result.prompt)
+            if result.model:
+                models.append(result.model)
             assign_clusters(evidence)
             if decide(evidence).label != "not_enough_evidence":
                 route = STEP_ROUTE[step]
@@ -278,8 +303,8 @@ class Verifier:
             claim_id=claim.claim_id, claim_uid=claim.claim_uid, claim_text_en=claim.text_en,
             route=route, steps_run=steps_run, suggested_label=decision.label,
             rule_fired=decision.rule_fired, confidence=decision.confidence, evidence=evidence,
-            model=self.llm.model if used_model and self.llm else None,
-            prompt_version=PROMPT_VERSION if used_model else None,
+            model=", ".join(dict.fromkeys(models)) or None,
+            prompt_version=", ".join(dict.fromkeys(prompts)) or None,
             notes=list(dict.fromkeys(notes)),
         )
 

@@ -30,6 +30,8 @@ from .pipeline import claims_from_input, fill_source_from_record, full_caption, 
 from .report import LIST_NAME, verdict_list
 from .tiers import TierList
 from .verify import Verifier
+from .web.retrieve import WebRetriever
+from .web.search import search_from_env
 
 SETTINGS_DIR = Path.home() / ".vigie-claim-verifier"
 EXTRACT_SETTINGS_DIR = Path.home() / ".vigie-claims-extract"
@@ -72,7 +74,9 @@ def _build_verifier(args, llm, client) -> Verifier:
                             "set VERIFIER_EMBED_MODEL or rebuild it")
     matcher = Matcher(llm=llm, embedder=embedder, index=index,
                       api=api_from_env(client) if client else None)
-    return Verifier(tiers, matcher, lists, warnings, client)
+    search = search_from_env(client) if client else None
+    web = WebRetriever(llm, search, client, embedder) if search else None
+    return Verifier(tiers, matcher, lists, warnings, client, web=web)
 
 
 def _models_line(source: str, extract_llm, verify_llm) -> str:

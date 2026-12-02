@@ -17,6 +17,9 @@ tier1 = [
     "insee.fr",
     "europa.eu",          # EU institutions, ESMA and ECB included
     "iosco.org",
+    # United States
+    "gov",                # every .gov site: federal agencies, Congress, courts, states (sec.gov, ftc.gov, congress.gov...)
+    "finra.org",          # the broker-dealer regulator, with its own investor alerts
 ]
 
 # Tier 2: professional fact-checkers and established news outlets with a corrections policy.
@@ -54,6 +57,34 @@ tier2 = [
     "leadstories.com",
     "correctiv.org",
     "maldita.es",
+    # United States: fact-checkers (AP, Reuters and AFP are above)
+    "checkyourfact.com",
+    # United States: national news organisations with a published corrections policy and
+    # newsroom standards. Opinion sections share the domain, so a passage from an opinion
+    # piece counts like news: the stance prompt asks for stated facts, not views.
+    # Left out on purpose, left or right: outlets mainly of opinion or advocacy. Add them
+    # here if your editors decide otherwise.
+    "nytimes.com",
+    "washingtonpost.com",
+    "wsj.com",
+    "usatoday.com",
+    "latimes.com",
+    "bostonglobe.com",
+    "chicagotribune.com",
+    "npr.org",
+    "pbs.org",
+    "cbsnews.com",
+    "nbcnews.com",
+    "abcnews.go.com",
+    "cnn.com",
+    "bloomberg.com",
+    "axios.com",
+    "politico.com",
+    "thehill.com",
+    "propublica.org",
+    "csmonitor.com",
+    "time.com",
+    "newsweek.com",
 ]
 
 # Tier 4: never shown to the model. The video's own domains and any domain on a regulator

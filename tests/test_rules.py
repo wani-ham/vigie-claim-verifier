@@ -97,3 +97,19 @@ def test_tiers():
     assert tiers.tier_of("https://notgouv.fr/x") == 3
     assert tiers.tier_of("https://investpro-gains.com/fr") == 4
     assert tiers.tier_of(None) == 3
+
+
+def test_one_tier2_among_unknown_sites_is_named_as_such():
+    items = [ev("supports", 2, url="https://thehill.com/a", text="He said it on air on Monday."),
+             ev("supports", 3, url="https://blog.example/b", text="Another blog repeats the story.")]
+    assign_clusters(items)
+    assert decide(items).rule_fired == "single_tier2_source"
+
+
+def test_us_sources_are_tiered():
+    tiers = TierList.load()
+    assert tiers.tier_of("https://www.sec.gov/litigation") == 1
+    assert tiers.tier_of("https://www.michigan.gov/ag") == 1
+    assert tiers.tier_of("https://thehill.com/policy/x") == 2
+    assert tiers.tier_of("https://apnews.com/article/x") == 2
+    assert tiers.tier_of("https://goverment.com/x") == 3

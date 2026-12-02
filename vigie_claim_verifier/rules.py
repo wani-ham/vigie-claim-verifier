@@ -129,8 +129,8 @@ def decide(evidence: list[Evidence]) -> Decision:
         if rule:
             confidence = "medium" if rule == "two_independent_tier2" else "high"
             return Decision(label, rule, confidence)
-    if any(e.tier == 3 for e in counted):
-        return Decision("not_enough_evidence", "only_tier3_sources", "low")
     if any(e.tier == 2 for e in counted):
         return Decision("not_enough_evidence", "single_tier2_source", "low")
+    if any(e.tier == 3 for e in counted):
+        return Decision("not_enough_evidence", "only_tier3_sources", "low")
     return Decision("not_enough_evidence", "no_qualifying_evidence", "low")
